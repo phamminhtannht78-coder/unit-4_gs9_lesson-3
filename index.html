@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 A Closer Look 2 - Ngữ Pháp Tiếng Anh 9 (Trang 43 & 44)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* Cỡ chữ 16px gọn gàng đồng bộ toàn bộ giao diện */
+        button, input, select, textarea, p, span, div, label, td, th, li {
+            font-size: 16px !important;
+        }
+
+        h1, h2 {
+            font-size: 20px !important;
+            line-height: 1.35 !important;
+        }
+
+        h3 {
+            font-size: 18px !important;
+            line-height: 1.35 !important;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) translateX(0); }
+            100% { transform: translateY(105vh) translateX(30px); }
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(27, 94, 32, 0.18), 0 6px 10px -6px rgba(27, 94, 32, 0.1);
+        }
+
+        .grammar-input {
+            border: 2px solid #059669;
+            background-color: #ecfdf5;
+            border-radius: 10px;
+            padding: 4px 12px;
+            font-weight: 700;
+            color: #064e3b;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .grammar-input:focus {
+            border-color: #d97706;
+            background-color: #fffbeb;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35);
+        }
+
+        .grammar-input.correct {
+            border-color: #059669;
+            background-color: #d1fae5;
+            color: #064e3b;
+        }
+
+        .grammar-input.incorrect {
+            border-color: #dc2626;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .drag-chip {
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .drag-chip:active {
+            cursor: grabbing;
+            transform: scale(0.97);
+        }
+
+        .drag-chip.dragging {
+            opacity: 0.45;
+        }
+
+        .drop-zone {
+            min-height: 44px;
+            border: 2px dashed #059669;
+            background-color: #ecfdf5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            font-weight: 700;
+            color: #065f46;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone:hover, .drop-zone.drag-over {
+            background-color: #fef3c7;
+            border-color: #d97706;
+        }
+
+        .drop-zone.ready-target {
+            border-color: #d97706;
+            background-color: #fffbeb;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+        }
+
+        .drop-zone.correct {
+            border: 2px solid #059669;
+            background-color: #d1fae5;
+            color: #064e3b;
+        }
+
+        .drop-zone.incorrect {
+            border: 2px solid #dc2626;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between text-gray-800 relative selection:bg-emerald-200">
+
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="snow-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Header Navigation -->
+    <header class="w-full bg-emerald-800 text-white py-3 px-5 shadow-lg z-10 flex flex-wrap justify-between items-center sticky top-0 backdrop-blur-md bg-opacity-95 border-b border-emerald-600">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-inner">
+                📘
+            </div>
+            <div>
+                <h1 class="font-black tracking-tight text-white">Unit 4: Remembering the Past</h1>
+                <p class="text-emerald-200 font-medium hidden sm:block">A Closer Look 2 (Trang 43 & 44) • Ngữ Pháp Tiếng Anh 9</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3 mt-2 sm:mt-0">
+            <div id="progress-badge" class="bg-emerald-950/80 border border-emerald-500 px-3.5 py-1 rounded-full font-semibold text-emerald-200 shadow-sm">
+                Tab 1: Lý thuyết & Ghi nhớ
+            </div>
+            <div class="bg-amber-400 text-emerald-950 font-black px-3.5 py-1 rounded-full shadow-md flex items-center space-x-1">
+                <span>⭐ Điểm:</span>
+                <span id="score-display">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-5 z-10">
+        <div class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-2xl p-5 sm:p-6 card-shadow border-2 border-emerald-200 space-y-5">
+
+            <!-- 5-Tab Navigation Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 bg-emerald-100/90 p-2 rounded-xl border border-emerald-300">
+                <button id="tab-btn-1" onclick="switchTab(1)" class="py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-emerald-700 text-white shadow">
+                    💡 1. Lý thuyết
+                </button>
+                <button id="tab-btn-2" onclick="switchTab(2)" class="py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200">
+                    ✍️ 2. Bài 1 (QKTD)
+                </button>
+                <button id="tab-btn-3" onclick="switchTab(3)" class="py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200">
+                    📦 3. Bài 2 (Khung từ)
+                </button>
+                <button id="tab-btn-4" onclick="switchTab(4)" class="py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200">
+                    🌟 4. Bài 3 (Wish)
+                </button>
+                <button id="tab-btn-5" onclick="switchTab(5)" class="py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200">
+                    📝 5. Bài 4 (Jenny)
+                </button>
+            </div>
+
+            <!-- ==================== TAB 1: LÝ THUYẾT & GHI NHỚ (REMEMBER!) ==================== -->
+            <section id="tab-section-1" class="space-y-5">
+                <div class="text-center border-b border-emerald-200 pb-3 space-y-1">
+                    <span class="font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">Grammar Summary • Trang 43</span>
+                    <h2 class="font-black text-emerald-950 mt-1">Ghi nhớ Ngữ pháp: Thì Quá khứ tiếp diễn & Cấu trúc Wish</h2>
+                    <p class="text-emerald-700 font-medium">Bấm nút 🔊 ở từng ví dụ để luyện nghe phát âm chuẩn và nắm vững cách dùng trước khi làm bài tập</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Thẻ 1: The Past Continuous -->
+                    <div class="bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                            <span class="bg-orange-500 text-white font-black px-3 py-0.5 rounded-lg">💡 Remember 1: The Past Continuous</span>
+                            <span class="font-bold text-amber-900">Quá khứ tiếp diễn</span>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-1">
+                            <p class="font-black text-emerald-900">📌 Công thức chuẩn:</p>
+                            <p class="text-gray-800">• <b>(+)</b> S + <b>was / were + V-ing</b></p>
+                            <p class="text-gray-800">• <b>(-)</b> S + <b>wasn't / weren't + V-ing</b></p>
+                            <p class="text-gray-800">• <b>(?)</b> <b>Was / Were</b> + S + <b>V-ing</b>?</p>
+                            <p class="text-emerald-700 font-medium pt-1"><i>(I/He/She/It/Danh từ số ít + <b>was</b>; We/You/They/Danh từ số nhiều + <b>were</b>)</i></p>
+                        </div>
+
+                        <div class="space-y-2 text-gray-800">
+                            <p><b>1.</b> Diễn tả hành động <b>đang xảy ra tại một thời điểm xác định</b> trong quá khứ (ví dụ: <i>at 9 p.m. last night</i>) hoặc một hành động <b>đang diễn ra (Past Continuous)</b> thì có hành động khác <b>xen vào (Past Simple)</b> với <i>when / while</i>.</p>
+                            <p><b>2.</b> Nhấn mạnh <b>khoảng thời gian kéo dài</b> của hành động trong quá khứ, thường đi kèm các cụm trạng ngữ chỉ thời gian như: <i>all morning / week / year</i> hoặc <i>for hours / days / weeks / months / years</i>.</p>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-emerald-800">Example (Ví dụ SGK):</span>
+                                <button type="button" onclick="speakText('We were cooking all morning because we had our friends coming for lunch.')" class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-3 py-0.5 rounded-lg font-bold cursor-pointer">
+                                    🔊 Nghe ví dụ
+                                </button>
+                            </div>
+                            <p class="font-bold text-gray-900">“We <span class="text-emerald-700 underline">were cooking</span> all morning because we had our friends coming for lunch.”</p>
+                            <p class="text-emerald-800 italic">🇻🇳 Chúng tôi đã nấu ăn suốt cả buổi sáng vì có bạn bè đến dùng bữa trưa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 2: Wish + Past Simple -->
+                    <div class="bg-amber-50/95 border-2 border-amber-300 rounded-2xl p-5 space-y-3 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                                <span class="bg-orange-500 text-white font-black px-3 py-0.5 rounded-lg">💡 Remember 2: Wish + Past Simple</span>
+                                <span class="font-bold text-amber-900">Câu ước ở hiện tại</span>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-3 border border-amber-200 space-y-1">
+                                <p class="font-black text-emerald-900">📌 Công thức chuẩn:</p>
+                                <p class="font-bold text-emerald-800">Subject + wish(es) + (that) + Subject + V2/ed (Past Simple)</p>
+                                <p class="text-gray-700">• Động từ <b>to be</b> chia là <b>were</b> hoặc <b>was</b> (<i>were</i> trang trọng hơn, dùng cho mọi ngôi).</p>
+                                <p class="text-gray-700">• Động từ khuyết thiếu: <b>can ➔ could</b>; <b>will ➔ would</b>.</p>
+                            </div>
+
+                            <p class="text-gray-800">
+                                <b>Cách dùng:</b> Chúng ta sử dụng <b>wish + động từ chia ở thì quá khứ đơn</b> khi muốn bày tỏ mong ước <b>một điều gì đó ở hiện tại hoặc tương lai khác đi</b> so với thực tế (ước điều không có thật ở hiện tại).
+                            </p>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-black text-emerald-800">Example 1:</span>
+                                    <button type="button" onclick="speakText('I wish I had enough money to travel around the world.')" class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer">
+                                        🔊 Nghe
+                                    </button>
+                                </div>
+                                <p class="font-bold text-gray-900">“I wish I <span class="text-emerald-700 underline">had</span> enough money to travel around the world.”</p>
+                                <p class="text-emerald-800 italic">🇻🇳 Tôi ước gì mình có đủ tiền để đi du lịch vòng quanh thế giới. (Thực tế hiện tại là không có đủ tiền)</p>
+                            </div>
+
+                            <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-black text-emerald-800">Example 2:</span>
+                                    <button type="button" onclick="speakText('I wish my mother did not have to work so hard.')" class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer">
+                                        🔊 Nghe
+                                    </button>
+                                </div>
+                                <p class="font-bold text-gray-900">“I wish (that) my mother <span class="text-emerald-700 underline">didn't have to</span> work so hard.”</p>
+                                <p class="text-emerald-800 italic">🇻🇳 Tôi ước gì mẹ tôi không phải làm việc vất vả như vậy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center pt-2">
+                    <button onclick="switchTab(2)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-7 rounded-xl shadow-lg transition transform active:scale-95 cursor-pointer">
+                        Bắt đầu làm Bài 1 (Quá khứ tiếp diễn) ➔
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: BÀI 1 - PUT VERBS IN PAST CONTINUOUS ==================== -->
+            <section id="tab-section-2" class="hidden space-y-4">
+                <div class="text-center border-b border-emerald-200 pb-3 space-y-1">
+                    <span class="font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">Exercise 1 • Trang 43</span>
+                    <h2 class="font-black text-emerald-950 mt-1">1. Put the verbs in brackets in the past continuous.</h2>
+                    <p class="text-emerald-700 font-medium">Chia động từ trong ngoặc ở thì <b>Quá khứ tiếp diễn (was / were + V-ing)</b>. Có thể bấm nút “💡 Gợi ý” nếu cần trợ giúp!</p>
+                </div>
+
+                <div id="ex1-questions-list" class="space-y-3"></div>
+
+                <div class="flex flex-wrap justify-between items-center pt-3 gap-3 border-t border-emerald-200">
+                    <button onclick="resetEx1()" class="bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-300 font-extrabold py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        🔄 Làm Lại Bài 1
+                    </button>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="checkEx1()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 px-6 rounded-xl shadow-lg transition active:scale-95 cursor-pointer">
+                            Chấm Điểm & Giải Thích ✓
+                        </button>
+                        <button onclick="switchTab(3)" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                            Sang Bài 2 ➔
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ex1-explanation-panel" class="hidden bg-amber-50/95 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-inner">
+                    <div id="ex1-result-banner" class="font-black text-center p-2.5 rounded-xl"></div>
+                    <div id="ex1-explanations-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: BÀI 2 - WORD BOX PAST CONTINUOUS ==================== -->
+            <section id="tab-section-3" class="hidden space-y-4">
+                <div class="text-center border-b border-emerald-200 pb-3 space-y-1">
+                    <span class="font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">Exercise 2 • Trang 43</span>
+                    <h2 class="font-black text-emerald-950 mt-1">2. Complete the sentences, using the past continuous forms of the given verbs.</h2>
+                    <p class="text-emerald-700 font-medium">Chọn động từ phù hợp trong khung và chia ở thì <b>Quá khứ tiếp diễn</b> để hoàn thành 5 câu sau</p>
+                </div>
+
+                <!-- Khung 5 động từ gốc -->
+                <div class="bg-amber-50/90 border-2 border-amber-300 rounded-xl p-3.5 space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="font-black text-emerald-950">📦 Động từ cho sẵn trong khung (bấm để nghe phát âm & xem nghĩa):</span>
+                        <span id="ex2-word-meaning" class="text-emerald-800 font-bold bg-white px-3 py-0.5 rounded-lg border border-amber-200">
+                            live • make • preserve • work • build
+                        </span>
+                    </div>
+                    <div id="ex2-word-chips" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                </div>
+
+                <div id="ex2-questions-list" class="space-y-3"></div>
+
+                <div class="flex flex-wrap justify-between items-center pt-3 gap-3 border-t border-emerald-200">
+                    <button onclick="resetEx2()" class="bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-300 font-extrabold py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        🔄 Làm Lại Bài 2
+                    </button>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="checkEx2()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 px-6 rounded-xl shadow-lg transition active:scale-95 cursor-pointer">
+                            Chấm Điểm & Giải Thích ✓
+                        </button>
+                        <button onclick="switchTab(4)" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                            Sang Bài 3 ➔
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ex2-explanation-panel" class="hidden bg-amber-50/95 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-inner">
+                    <div id="ex2-result-banner" class="font-black text-center p-2.5 rounded-xl"></div>
+                    <div id="ex2-explanations-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: BÀI 3 - WISH + PAST SIMPLE ==================== -->
+            <section id="tab-section-4" class="hidden space-y-4">
+                <div class="text-center border-b border-emerald-200 pb-3 space-y-1">
+                    <span class="font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">Exercise 3 • Trang 43 & 44</span>
+                    <h2 class="font-black text-emerald-950 mt-1">3. Put the verbs in brackets in the correct forms (Wish + Past Simple).</h2>
+                    <p class="text-emerald-700 font-medium">Chia động từ trong ngoặc ở dạng đúng sau cấu trúc điều ước <b>Wish</b> (lùi về Quá khứ đơn)</p>
+                </div>
+
+                <div id="ex3-questions-list" class="space-y-3"></div>
+
+                <div class="flex flex-wrap justify-between items-center pt-3 gap-3 border-t border-emerald-200">
+                    <button onclick="resetEx3()" class="bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-300 font-extrabold py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        🔄 Làm Lại Bài 3
+                    </button>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="checkEx3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 px-6 rounded-xl shadow-lg transition active:scale-95 cursor-pointer">
+                            Chấm Điểm & Giải Thích ✓
+                        </button>
+                        <button onclick="switchTab(5)" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                            Sang Bài 4 ➔
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ex3-explanation-panel" class="hidden bg-amber-50/95 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-inner">
+                    <div id="ex3-result-banner" class="font-black text-center p-2.5 rounded-xl"></div>
+                    <div id="ex3-explanations-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: BÀI 4 - JENNY'S FIVE WISHES ==================== -->
+            <section id="tab-section-5" class="hidden space-y-4">
+                <div class="text-center border-b border-emerald-200 pb-3 space-y-1">
+                    <span class="font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full">Exercise 4 • Trang 44</span>
+                    <h2 class="font-black text-emerald-950 mt-1">4. Read the passage and write down five things that Jenny might wish for.</h2>
+                    <p class="text-emerald-700 font-medium">Đọc đoạn văn tâm sự của Jenny (14 tuổi) và hoàn thành 5 điều ước của bạn ấy bằng chế độ <b>Kéo thả</b> hoặc <b>Tự gõ câu</b></p>
+                </div>
+
+                <!-- Đoạn văn của Jenny + Bản dịch + Ví dụ -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-emerald-50/95 border-2 border-emerald-300 rounded-2xl p-4 shadow-sm">
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-black text-emerald-900">📖 Đoạn văn của Jenny, 14 tuổi:</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="speakJennyPassage()" class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-3 py-1 rounded-lg font-bold shadow-sm cursor-pointer">
+                                    🔊 Nghe đoạn văn
+                                </button>
+                                <button type="button" onclick="toggleJennyTranslation()" class="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-400 px-3 py-1 rounded-lg font-bold cursor-pointer">
+                                    🇻🇳 Dịch nghĩa
+                                </button>
+                            </div>
+                        </div>
+                        <p class="bg-white p-3.5 rounded-xl border border-emerald-200 leading-relaxed text-gray-900 font-medium">
+                            “My sister Jane is very untidy. She and I share the same room, but I have to clean it every day. Whenever she’s at home, she lies in bed reading or playing computer games. She often puts her dirty clothes on my bed. I’d like to have my own room, but it’s impossible now. I hope she can change her way one day.”
+                            <br><span class="italic font-bold text-emerald-800">— Jenny, 14</span>
+                        </p>
+                        <div id="jenny-translation-box" class="hidden bg-amber-50 p-3 rounded-xl border border-amber-300 text-gray-800 italic">
+                            <b>Bản dịch:</b> “Chị gái Jane của mình rất bừa bộn. Chị ấy và mình ở chung một phòng, nhưng ngày nào mình cũng phải dọn phòng. Bất cứ khi nào ở nhà, chị ấy đều nằm trên giường đọc sách hoặc chơi điện tử. Chị ấy thường vứt quần áo bẩn lên giường của mình. Mình rất muốn có phòng riêng, nhưng hiện tại thì không thể. Mình hy vọng một ngày nào đó chị ấy có thể thay đổi tính cách của mình.”
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-white rounded-xl border border-emerald-200 p-3.5 space-y-2">
+                        <div class="space-y-1.5">
+                            <span class="bg-sky-600 text-white font-black px-2.5 py-0.5 rounded-md">Example (Ví dụ SGK):</span>
+                            <p class="font-bold text-gray-900 pt-1">
+                                “Jenny wishes (that) her sister Jane <span class="text-emerald-700 underline">was</span> tidy.”
+                                <button type="button" onclick="speakText('Jenny wishes that her sister Jane was tidy.')" class="bg-amber-200 hover:bg-amber-300 px-2 py-0.5 rounded-md cursor-pointer ml-1">🔊</button>
+                            </p>
+                            <p class="text-emerald-800 italic">🇻🇳 Jenny ước gì chị gái Jane của bạn ấy gọn gàng, ngăn nắp. (Trái với thực tế: <i>Jane is very untidy</i>)</p>
+                        </div>
+
+                        <!-- Bộ chuyển đổi chế độ Kéo thả / Tự gõ -->
+                        <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 space-y-1.5">
+                            <p class="font-bold text-emerald-950">🎮 Chọn chế độ luyện tập Bài 4:</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="ex4-mode-drag-btn" onclick="setEx4Mode('drag')" class="py-1.5 px-2.5 rounded-lg font-extrabold bg-emerald-700 text-white shadow cursor-pointer">
+                                    🧩 Kéo thả câu
+                                </button>
+                                <button id="ex4-mode-type-btn" onclick="setEx4Mode('type')" class="py-1.5 px-2.5 rounded-lg font-extrabold bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer">
+                                    ⌨️ Tự gõ câu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ 1: Kéo thả 5 điều ước -->
+                <div id="ex4-drag-area" class="space-y-3">
+                    <div class="bg-amber-50/90 border-2 border-amber-300 rounded-xl p-3.5 space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span class="font-black text-emerald-950">📦 Kho 5 câu điều ước của Jenny:</span>
+                            <span id="ex4-drag-hint" class="text-amber-900 font-bold bg-white px-3 py-0.5 rounded-lg border border-amber-200">
+                                💡 Kéo thả hoặc bấm chọn câu điều ước rồi chạm vào vị trí 1–5 tương ứng với ý trong bài
+                            </span>
+                        </div>
+                        <div id="ex4-wish-bank" class="space-y-2"></div>
+                    </div>
+
+                    <div id="ex4-drop-slots" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Chế độ 2: Tự gõ 5 điều ước -->
+                <div id="ex4-type-area" class="hidden space-y-3"></div>
+
+                <div class="flex flex-wrap justify-between items-center pt-3 gap-3 border-t border-emerald-200">
+                    <button onclick="resetEx4()" class="bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-300 font-extrabold py-2 px-5 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                        🔄 Làm Lại Bài 4
+                    </button>
+                    <button onclick="checkEx4()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2 px-6 rounded-xl shadow-lg transition active:scale-95 cursor-pointer">
+                        Chấm Điểm & Giải Thích Chi Tiết ✓
+                    </button>
+                </div>
+
+                <div id="ex4-explanation-panel" class="hidden bg-amber-50/95 border-2 border-amber-400 rounded-2xl p-4 space-y-3 shadow-inner">
+                    <div id="ex4-result-banner" class="font-black text-center p-2.5 rounded-xl"></div>
+                    <div id="ex4-explanations-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-3 text-emerald-900 bg-emerald-100/80 font-semibold z-10 border-t border-emerald-200">
+        Tiếng Anh 9 Global Success • Unit 4: Remembering the Past (A Closer Look 2) • Ngữ Pháp Tương Tác ❄️📘
+    </footer>
+
+    <script>
+        /* ==================== DỮ LIỆU BÀI 1: QUÁ KHỨ TIẾP DIỄN (TRANG 43) ==================== */
+        const ex1Data = [
+            {
+                id: 1,
+                before: "My dad first met my mum when he (visit)",
+                after: "Hoi An Ancient Town.",
+                answers: ["was visiting"],
+                hint: "Chủ ngữ 'he' (số ít) + visit ➔ was visiting",
+                fullEn: "My dad first met my mum when he was visiting Hoi An Ancient Town.",
+                vi: "Bố tôi gặp mẹ tôi lần đầu tiên khi ông đang đi thăm Phố cổ Hội An.",
+                explanation: "Hành động <b>đang đi thăm Phố cổ Hội An</b> đang diễn ra trong quá khứ (chia Quá khứ tiếp diễn: <b>was visiting</b> với chủ ngữ số ít <i>he</i>) thì hành động <i>gặp mẹ</i> (<i>met</i> - Quá khứ đơn) xen vào."
+            },
+            {
+                id: 2,
+                before: "Tom had a nightmare while he (sleep)",
+                after: "in the camp by the old castle.",
+                answers: ["was sleeping"],
+                hint: "Sau 'while' + chủ ngữ 'he' + sleep ➔ was sleeping",
+                fullEn: "Tom had a nightmare while he was sleeping in the camp by the old castle.",
+                vi: "Tom đã gặp ác mộng trong khi cậu ấy đang ngủ trong lều trại bên cạnh lâu đài cổ.",
+                explanation: "Sau liên từ <b>while</b> (trong khi) diễn tả hành động nền đang diễn ra tại thời điểm Tom gặp ác mộng. Chủ ngữ số ít <i>he</i> ➔ <b>was sleeping</b>."
+            },
+            {
+                id: 3,
+                before: "David hurt his foot while he (go)",
+                after: "down the steps of the pagoda.",
+                answers: ["was going"],
+                hint: "Sau 'while' + chủ ngữ 'he' + go ➔ was going",
+                fullEn: "David hurt his foot while he was going down the steps of the pagoda.",
+                vi: "David bị đau chân trong khi cậu ấy đang bước xuống các bậc thang của ngôi chùa.",
+                explanation: "Hành động <b>đang bước xuống bậc thang</b> đang diễn ra (Quá khứ tiếp diễn) thì sự việc <i>bị đau chân</i> (<i>hurt</i> - Quá khứ đơn) xảy ra. Chủ ngữ <i>he</i> ➔ <b>was going</b>."
+            },
+            {
+                id: 4,
+                before: "My brother was just sitting while I (look)",
+                after: "around the weaving workshop.",
+                answers: ["was looking"],
+                hint: "Chủ ngữ 'I' đi với 'was' + look ➔ was looking",
+                fullEn: "My brother was just sitting while I was looking around the weaving workshop.",
+                vi: "Anh trai tôi chỉ ngồi yên trong khi tôi đang đi xem xung quanh xưởng dệt.",
+                explanation: "Hai hành động xảy ra <b>song song đồng thời</b> trong quá khứ (nối bởi <i>while</i>) đều chia ở thì Quá khứ tiếp diễn. Với chủ ngữ <b>I</b> ➔ dùng <b>was looking</b>."
+            },
+            {
+                id: 5,
+                isDouble: true,
+                before: "",
+                middle: "you (watch)",
+                after: "TV at 9 p.m. last night? There was a very good programme on Duong Lam Ancient Village preservation.",
+                answers1: ["were"],
+                answers2: ["watching"],
+                hint: "Câu hỏi với chủ ngữ 'you': Were + you + watching?",
+                fullEn: "Were you watching TV at 9 p.m. last night? There was a very good programme on Duong Lam Ancient Village preservation.",
+                vi: "Lúc 9 giờ tối qua bạn có đang xem TV không? Có một chương trình rất hay về việc bảo tồn Làng cổ Đường Lâm đấy.",
+                explanation: "Có mốc thời gian xác định cụ thể trong quá khứ là <b>at 9 p.m. last night</b> (lúc 9 giờ tối qua) và dấu chấm hỏi ở cuối câu. Với chủ ngữ <b>you</b>, đảo <b>Were</b> lên đầu câu và động từ chính thêm <i>-ing</i> thành <b>watching</b>."
+            }
+        ];
+
+        /* ==================== DỮ LIỆU BÀI 2: WORD BOX QUÁ KHỨ TIẾP DIỄN (TRANG 43) ==================== */
+        const ex2BoxInfo = [
+            { word: "live", meaning: "sống, sinh sống", ving: "living" },
+            { word: "make", meaning: "thực hiện, làm", ving: "making" },
+            { word: "preserve", meaning: "bảo tồn, giữ gìn", ving: "preserving" },
+            { word: "work", meaning: "làm việc", ving: "working" },
+            { word: "build", meaning: "xây dựng", ving: "building" }
+        ];
+
+        const ex2Data = [
+            {
+                id: 1,
+                before: "People",
+                after: "the monument for years because it had great value.",
+                answers: ["were preserving"],
+                hint: "People (số nhiều) + preserve (bảo tồn) ➔ were preserving",
+                fullEn: "People were preserving the monument for years because it had great value.",
+                vi: "Người ta đã bảo tồn tượng đài này trong nhiều năm vì nó có giá trị to lớn.",
+                explanation: "Có cụm từ chỉ khoảng thời gian kéo dài trong quá khứ <b>for years</b> (trong nhiều năm) và tân ngữ <i>the monument</i> (tượng đài) ➔ chọn động từ <b>preserve</b> (bảo tồn). Chủ ngữ <i>People</i> (số nhiều) ➔ <b>were preserving</b>."
+            },
+            {
+                id: 2,
+                before: "When I finished school, my family",
+                after: "in the countryside.",
+                answers: ["was living", "were living"],
+                hint: "my family + live (sinh sống) ➔ was living (hoặc were living)",
+                fullEn: "When I finished school, my family was living in the countryside.",
+                vi: "Khi tôi học xong phổ thông, gia đình tôi đang sinh sống ở vùng nông thôn.",
+                explanation: "Kết hợp với cụm trạng ngữ chỉ nơi chốn <i>in the countryside</i> (ở nông thôn) ➔ chọn động từ <b>live</b> (sinh sống). Danh từ tập hợp <i>my family</i> thường chia số ít là <b>was living</b> (cũng chấp nhận <i>were living</i> theo Anh-Anh)."
+            },
+            {
+                id: 3,
+                before: "People",
+                after: "the Taj Mahal – a World Heritage Site while Shah Jahan was emperor.",
+                answers: ["were building"],
+                hint: "People (số nhiều) + build (xây dựng) ➔ were building",
+                fullEn: "People were building the Taj Mahal – a World Heritage Site while Shah Jahan was emperor.",
+                vi: "Người ta đã xây dựng đền Taj Mahal – một Di sản Thế giới trong thời gian Shah Jahan làm hoàng đế.",
+                explanation: "Tân ngữ là công trình kiến trúc <i>the Taj Mahal</i> ➔ chọn động từ <b>build</b> (xây dựng). Chủ ngữ <i>People</i> (số nhiều) + mệnh đề <i>while Shah Jahan was emperor</i> ➔ <b>were building</b>."
+            },
+            {
+                id: 4,
+                isDouble: true,
+                before: "“",
+                middle: "you still",
+                after: "on the coffee farm when the war broke out, Grandpa?”",
+                answers1: ["were"],
+                answers2: ["working"],
+                hint: "Câu hỏi với 'you' + work (làm việc) ➔ Were ... working",
+                fullEn: "Were you still working on the coffee farm when the war broke out, Grandpa?",
+                vi: "“Ông ơi, hồi chiến tranh bùng nổ ông vẫn đang làm việc ở nông trại cà phê ạ?”",
+                explanation: "Cụm từ <i>on the coffee farm</i> (ở nông trại cà phê) ➔ chọn động từ <b>work</b> (làm việc). Đây là câu hỏi có từ <i>still</i> đứng sau chủ ngữ <b>you</b> ➔ đảo <b>Were</b> lên trước <i>you</i> và đặt <b>working</b> sau <i>still</i>."
+            },
+            {
+                id: 5,
+                before: "I",
+                after: "a presentation when the microphone stopped working.",
+                answers: ["was making"],
+                hint: "Cụm 'make a presentation' (thuyết trình) + chủ ngữ 'I' ➔ was making",
+                fullEn: "I was making a presentation when the microphone stopped working.",
+                vi: "Tôi đang thực hiện bài thuyết trình thì chiếc micro ngừng hoạt động.",
+                explanation: "Cụm từ cố định <b>make a presentation</b> (thuyết trình). Hành động đang diễn ra khi micro hỏng, chủ ngữ <b>I</b> ➔ <b>was making</b>."
+            }
+        ];
+
+        /* ==================== DỮ LIỆU BÀI 3: WISH + PAST SIMPLE (TRANG 43 & 44) ==================== */
+        const ex3Data = [
+            {
+                id: 1,
+                before: "The children wish they (get)",
+                after: "more presents every Christmas.",
+                answers: ["got"],
+                hint: "Quá khứ đơn của 'get' là 'got'",
+                fullEn: "The children wish they got more presents every Christmas.",
+                vi: "Lũ trẻ ước rằng chúng nhận được nhiều quà hơn vào mỗi dịp Giáng sinh.",
+                explanation: "Sau động từ <b>wish</b> diễn tả mong ước ở hiện tại/tương lai, động từ chia ở <b>Quá khứ đơn</b>. Quá khứ bất quy tắc của <i>get</i> là <b>got</b>."
+            },
+            {
+                id: 2,
+                before: "I wish I (have)",
+                after: "enough money to visit London and Windsor Castle.",
+                answers: ["had"],
+                hint: "Quá khứ đơn của 'have' là 'had'",
+                fullEn: "I wish I had enough money to visit London and Windsor Castle.",
+                vi: "Tôi ước gì mình có đủ tiền để đi thăm Luân Đôn và Lâu đài Windsor.",
+                explanation: "Mong ước trái với thực tế hiện tại (hiện tại không có đủ tiền) ➔ lùi động từ <i>have</i> về Quá khứ đơn thành <b>had</b>."
+            },
+            {
+                id: 3,
+                before: "Do you wish we (have)",
+                after: "a swimming pool in our school?",
+                answers: ["had"],
+                hint: "Sau 'Do you wish we...', động từ 'have' lùi thì thành 'had'",
+                fullEn: "Do you wish we had a swimming pool in our school?",
+                vi: "Bạn có ước rằng trường chúng ta có một bể bơi không?",
+                explanation: "Trong câu hỏi với <b>wish</b>, mệnh đề ước phía sau vẫn áp dụng quy tắc lùi thì về Quá khứ đơn: <i>have</i> ➔ <b>had</b>."
+            },
+            {
+                id: 4,
+                before: "We wish we (can spend)",
+                after: "our summer holiday at the seaside.",
+                answers: ["could spend"],
+                hint: "Lùi thì của động từ khuyết thiếu 'can' là 'could' + V nguyên mẫu",
+                fullEn: "We wish we could spend our summer holiday at the seaside.",
+                vi: "Chúng tôi ước gì mình có thể dành kỳ nghỉ hè ở vùng biển.",
+                explanation: "Trong câu ước với <b>wish</b>, động từ khuyết thiếu <b>can</b> lùi về quá khứ thành <b>could</b>, theo sau là động từ nguyên mẫu <i>spend</i> ➔ <b>could spend</b>."
+            },
+            {
+                id: 5,
+                before: "I wish I (can go)",
+                after: "back to my grandparents’ time.",
+                answers: ["could go"],
+                hint: "Lùi thì của 'can go' trong câu ước là 'could go'",
+                fullEn: "I wish I could go back to my grandparents' time.",
+                vi: "Tôi ước gì mình có thể quay trở lại thời của ông bà tôi.",
+                explanation: "Điều ước không có thật ở hiện tại (quay ngược thời gian) ➔ lùi <b>can go</b> thành <b>could go</b>."
+            }
+        ];
+
+        /* ==================== DỮ LIỆU BÀI 4: 5 ĐIỀU ƯỚC CỦA JENNY (TRANG 44) ==================== */
+        const ex4Data = [
+            {
+                id: 1,
+                clueEn: "“She and I share the same room...” / “I’d like to have my own room, but it’s impossible now.”",
+                clueVi: "Chị ấy và mình ở chung một phòng / Mình rất muốn có phòng riêng nhưng hiện tại không thể.",
+                canonical: "Jenny wishes (that) she had her own room.",
+                alternatives: [
+                    "jenny wishes she had her own room",
+                    "jenny wishes that she had her own room",
+                    "jenny wishes she didnt have to share the same room with her sister",
+                    "jenny wishes that she didnt have to share the same room with her sister",
+                    "jenny wishes she didnt have to share the same room with jane",
+                    "jenny wishes that she didnt have to share the same room with jane",
+                    "jenny wishes she didnt have to share the same room with her sister jane",
+                    "jenny wishes that she didnt have to share the same room with her sister jane",
+                    "jenny wishes she did not have to share the same room with her sister"
+                ],
+                vi: "Jenny ước rằng bạn ấy có phòng riêng (hoặc không phải ở chung phòng với chị gái Jane).",
+                explanation: "Thực tế hiện tại: <i>She and I share the same room / I'd like to have my own room</i> ➔ Lùi thì hiện tại đơn về quá khứ đơn: <b>Jenny wishes (that) she had her own room</b> (hoặc <i>she didn't have to share the same room with her sister</i>)."
+            },
+            {
+                id: 2,
+                clueEn: "“...but I have to clean it every day.”",
+                clueVi: "...nhưng ngày nào mình cũng phải dọn phòng.",
+                canonical: "Jenny wishes (that) she didn't have to clean the room every day.",
+                alternatives: [
+                    "jenny wishes she didnt have to clean the room every day",
+                    "jenny wishes that she didnt have to clean the room every day",
+                    "jenny wishes she did not have to clean the room every day",
+                    "jenny wishes that she did not have to clean the room every day",
+                    "jenny wishes she didnt have to clean it every day",
+                    "jenny wishes that she didnt have to clean it every day",
+                    "jenny wishes she didnt have to clean their room every day",
+                    "jenny wishes that she didnt have to clean their room every day"
+                ],
+                vi: "Jenny ước rằng bạn ấy không phải dọn dẹp căn phòng mỗi ngày.",
+                explanation: "Thực tế ở hiện tại đơn khẳng định: <i>I have to clean it every day</i> ➔ Khi viết câu ước trái ngược, chuyển sang phủ định quá khứ đơn: <b>didn't have to clean</b>."
+            },
+            {
+                id: 3,
+                clueEn: "“Whenever she’s at home, she lies in bed reading or playing computer games.”",
+                clueVi: "Bất cứ khi nào ở nhà, chị ấy đều nằm trên giường đọc sách hoặc chơi điện tử.",
+                canonical: "Jenny wishes (that) her sister Jane didn't lie in bed reading or playing computer games whenever she's at home.",
+                alternatives: [
+                    "jenny wishes her sister jane didnt lie in bed reading or playing computer games whenever shes at home",
+                    "jenny wishes that her sister jane didnt lie in bed reading or playing computer games whenever shes at home",
+                    "jenny wishes her sister didnt lie in bed reading or playing computer games whenever shes at home",
+                    "jenny wishes that her sister didnt lie in bed reading or playing computer games whenever shes at home",
+                    "jenny wishes her sister jane didnt lie in bed reading or playing computer games",
+                    "jenny wishes that her sister jane didnt lie in bed reading or playing computer games",
+                    "jenny wishes her sister didnt lie in bed reading or playing computer games",
+                    "jenny wishes jane didnt lie in bed reading or playing computer games",
+                    "jenny wishes her sister jane did not lie in bed reading or playing computer games whenever she is at home"
+                ],
+                vi: "Jenny ước rằng chị gái Jane của bạn ấy không nằm trên giường đọc sách hay chơi điện tử mỗi khi ở nhà.",
+                explanation: "Động từ ở hiện tại đơn <i>lies</i> ➔ chuyển sang phủ định quá khứ đơn trong mệnh đề ước: <b>didn't lie in bed reading or playing computer games</b>."
+            },
+            {
+                id: 4,
+                clueEn: "“She often puts her dirty clothes on my bed.”",
+                clueVi: "Chị ấy thường vứt quần áo bẩn lên giường của mình.",
+                canonical: "Jenny wishes (that) her sister Jane didn't put her dirty clothes on her bed.",
+                alternatives: [
+                    "jenny wishes her sister jane didnt put her dirty clothes on her bed",
+                    "jenny wishes that her sister jane didnt put her dirty clothes on her bed",
+                    "jenny wishes her sister didnt put her dirty clothes on her bed",
+                    "jenny wishes that her sister didnt put her dirty clothes on her bed",
+                    "jenny wishes her sister jane didnt put her dirty clothes on jennys bed",
+                    "jenny wishes that her sister jane didnt put her dirty clothes on jennys bed",
+                    "jenny wishes jane didnt put her dirty clothes on her bed",
+                    "jenny wishes jane didnt put her dirty clothes on jennys bed",
+                    "jenny wishes her sister jane did not put her dirty clothes on her bed"
+                ],
+                vi: "Jenny ước rằng chị gái Jane của bạn ấy không vứt quần áo bẩn lên giường của Jenny.",
+                explanation: "Động từ ở hiện tại đơn <i>puts</i> ➔ chuyển sang phủ định quá khứ đơn là <b>didn't put</b>, đồng thời đổi tính từ sở hữu <i>my bed</i> thành <b>her bed / Jenny's bed</b>."
+            },
+            {
+                id: 5,
+                clueEn: "“I hope she can change her way one day.”",
+                clueVi: "Mình hy vọng một ngày nào đó chị ấy có thể thay đổi tính cách của mình.",
+                canonical: "Jenny wishes (that) her sister Jane could change her way one day.",
+                alternatives: [
+                    "jenny wishes her sister jane could change her way one day",
+                    "jenny wishes that her sister jane could change her way one day",
+                    "jenny wishes her sister could change her way one day",
+                    "jenny wishes that her sister could change her way one day",
+                    "jenny wishes jane could change her way one day",
+                    "jenny wishes that jane could change her way one day",
+                    "jenny wishes she could change her way one day",
+                    "jenny wishes that she could change her way one day"
+                ],
+                vi: "Jenny ước rằng một ngày nào đó chị gái Jane của bạn ấy có thể thay đổi cách sống/tính cách của mình.",
+                explanation: "Câu gốc có <i>I hope she can change her way one day</i> ➔ Khi viết lại với <b>Jenny wishes</b>, lùi động từ khuyết thiếu <b>can</b> thành <b>could change her way one day</b>."
+            }
+        ];
+
+        /* ==================== TRẠNG THÁI & ĐIỂM SỐ ==================== */
+        let activeTab = 1;
+        let scores = { 2: 0, 3: 0, 4: 0, 5: 0 };
+
+        // Tab 5 (Ex 4) state
+        let ex4Mode = 'drag'; // 'drag' | 'type'
+        let ex4BankList = [];
+        let ex4Placements = {}; // slotId (1..5) -> wishId (1..5)
+        let ex4SelectedWishId = null;
+        let ex4DragChecked = false;
+        let ex4TypeChecked = false;
+
+        /* ==================== ÂM THANH & GIỌNG ĐỌC ==================== */
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'incorrect') {
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } else if (type === 'click') {
+                osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            }
+        }
+
+        function speakText(text) {
+            initAudio();
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const clean = text.replace(/\(that\)/gi, 'that');
+            const utterance = new SpeechSynthesisUtterance(clean);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakJennyPassage() {
+            speakText("My sister Jane is very untidy. She and I share the same room, but I have to clean it every day. Whenever she is at home, she lies in bed reading or playing computer games. She often puts her dirty clothes on my bed. I would like to have my own room, but it is impossible now. I hope she can change her way one day.");
+        }
+
+        function toggleJennyTranslation() {
+            playSound('click');
+            document.getElementById('jenny-translation-box').classList.toggle('hidden');
+        }
+
+        /* ==================== TUYẾT RƠI & PHÁO HOA ==================== */
+        function initSnow() {
+            const container = document.getElementById('snow-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 26; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                const size = Math.random() * 5 + 4;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${Math.random() * 100}vw`;
+                flake.style.animationDuration = `${Math.random() * 6 + 6}s`;
+                flake.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(flake);
+            }
+        }
+
+        function triggerVictory() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6'];
+            const cx = canvas.width * (0.3 + Math.random() * 0.4);
+            const cy = canvas.height * (0.2 + Math.random() * 0.3);
+
+            for (let i = 0; i < 65; i++) {
+                const angle = (Math.PI * 2 * i) / 65;
+                const speed = Math.random() * 6 + 2;
+                particles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                particles.forEach(p => {
+                    if (p.alpha > 0.02) {
+                        active = true;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.1;
+                        p.alpha *= 0.95;
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                if (active) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        /* ==================== CHUYỂN TAB & HEADER ==================== */
+        function switchTab(tabId) {
+            playSound('click');
+            activeTab = tabId;
+
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const sec = document.getElementById(`tab-section-${i}`);
+                if (i === tabId) {
+                    btn.className = "py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-emerald-700 text-white shadow";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2.5 px-3 rounded-lg font-extrabold transition-all cursor-pointer bg-white text-emerald-900 hover:bg-emerald-50 border border-emerald-200";
+                    sec.classList.add('hidden');
+                }
+            }
+            updateHeader();
+        }
+
+        function updateHeader() {
+            const labels = {
+                1: "Tab 1: Lý thuyết & Ghi nhớ",
+                2: "Bài 1: Past Continuous (5 câu)",
+                3: "Bài 2: Word Box QKTD (5 câu)",
+                4: "Bài 3: Wish + Past Simple (5 câu)",
+                5: "Bài 4: 5 điều ước của Jenny"
+            };
+            document.getElementById('progress-badge').innerText = labels[activeTab];
+            const total = scores[2] + scores[3] + scores[4] + scores[5];
+            document.getElementById('score-display').innerText = total;
+        }
+
+        function normalizeAnswer(str) {
+            return str
+                .toLowerCase()
+                .replace(/\(that\)/g, '')
+                .replace(/[’']/g, '')
+                .replace(/[.,!?;:"]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        /* ==================== RENDER & CHẤM ĐIỂM BÀI 1, BÀI 2, BÀI 3 ==================== */
+        function renderFillExercise(prefix, dataList) {
+            const container = document.getElementById(`${prefix}-questions-list`);
+            container.innerHTML = '';
+
+            dataList.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl border-2 border-emerald-200 p-4 shadow-sm hover:border-emerald-400 transition space-y-2";
+
+                let sentenceHtml = `<span class="font-black text-emerald-800 mr-1.5">${item.id}.</span>`;
+                if (item.isDouble) {
+                    sentenceHtml += `
+                        ${item.before}
+                        <input type="text" id="${prefix}-in-${item.id}-1" placeholder="..." autocomplete="off"
+                            class="grammar-input w-28 text-center mx-1">
+                        <span>${item.middle}</span>
+                        <input type="text" id="${prefix}-in-${item.id}-2" placeholder="..." autocomplete="off"
+                            class="grammar-input w-36 text-center mx-1">
+                        <span>${item.after}</span>
+                    `;
+                } else {
+                    sentenceHtml += `
+                        <span>${item.before}</span>
+                        <input type="text" id="${prefix}-in-${item.id}" placeholder="Nhập động từ..." autocomplete="off"
+                            class="grammar-input w-48 text-center mx-1.5">
+                        <span>${item.after}</span>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="leading-relaxed font-semibold text-gray-900 flex-grow">
+                            ${sentenceHtml}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="toggleHint('${prefix}-hint-${item.id}')"
+                                class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-3 py-1 rounded-lg font-bold cursor-pointer">
+                                💡 Gợi ý
+                            </button>
+                            <button type="button" onclick="speakText('${item.fullEn.replace(/'/g, "\\'")}')"
+                                class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-3 py-1 rounded-lg font-bold cursor-pointer">
+                                🔊 Nghe
+                            </button>
+                        </div>
+                    </div>
+                    <div id="${prefix}-hint-${item.id}" class="hidden bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200 font-medium">
+                        💡 <b>Gợi ý:</b> ${item.hint}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleHint(elId) {
+            playSound('click');
+            document.getElementById(elId).classList.toggle('hidden');
+        }
+
+        function gradeFillExercise(prefix, dataList, tabScoreKey, titleLabel) {
+            let correctCount = 0;
+
+            dataList.forEach(item => {
+                if (item.isDouble) {
+                    const in1 = document.getElementById(`${prefix}-in-${item.id}-1`);
+                    const in2 = document.getElementById(`${prefix}-in-${item.id}-2`);
+                    const v1 = normalizeAnswer(in1.value);
+                    const v2 = normalizeAnswer(in2.value);
+
+                    const ok1 = item.answers1.includes(v1);
+                    const ok2 = item.answers2.includes(v2);
+
+                    in1.classList.remove('correct', 'incorrect');
+                    in2.classList.remove('correct', 'incorrect');
+                    in1.classList.add(ok1 ? 'correct' : 'incorrect');
+                    in2.classList.add(ok2 ? 'correct' : 'incorrect');
+
+                    if (!ok1) in1.value = `${in1.value.trim() || 'trống'} ➔ ${item.answers1[0].charAt(0).toUpperCase() + item.answers1[0].slice(1)}`;
+                    if (!ok2) in2.value = `${in2.value.trim() || 'trống'} ➔ ${item.answers2[0]}`;
+
+                    if (ok1 && ok2) correctCount++;
+                } else {
+                    const inp = document.getElementById(`${prefix}-in-${item.id}`);
+                    const val = normalizeAnswer(inp.value);
+                    const ok = item.answers.includes(val);
+
+                    inp.classList.remove('correct', 'incorrect');
+                    inp.classList.add(ok ? 'correct' : 'incorrect');
+
+                    if (!ok) {
+                        inp.value = `${inp.value.trim() || 'trống'} ➔ ${item.answers[0]}`;
+                    } else {
+                        correctCount++;
+                    }
+                }
+            });
+
+            scores[tabScoreKey] = correctCount * 10;
+            updateHeader();
+
+            const panel = document.getElementById(`${prefix}-explanation-panel`);
+            const banner = document.getElementById(`${prefix}-result-banner`);
+            const list = document.getElementById(`${prefix}-explanations-list`);
+            panel.classList.remove('hidden');
+
+            if (correctCount === dataList.length) {
+                playSound('correct');
+                triggerVictory();
+                banner.className = "font-black text-center p-3 rounded-xl bg-emerald-100 text-emerald-800 border-2 border-emerald-500";
+                banner.innerText = `🎉 Xuất sắc! Bạn làm đúng cả ${correctCount} / ${dataList.length} câu ${titleLabel} (+${scores[tabScoreKey]} điểm)!`;
+            } else {
+                playSound('incorrect');
+                banner.className = "font-black text-center p-3 rounded-xl bg-amber-100 text-amber-900 border-2 border-amber-500";
+                banner.innerText = `📊 Kết quả ${titleLabel}: Đúng ${correctCount} / ${dataList.length} câu (+${scores[tabScoreKey]} điểm). Xem giải thích chi tiết từng câu bên dưới!`;
+            }
+
+            list.innerHTML = dataList.map(item => {
+                const ansDisplay = item.isDouble
+                    ? `${item.answers1[0].charAt(0).toUpperCase() + item.answers1[0].slice(1)} ... ${item.answers2[0]}`
+                    : item.answers.join(' / ');
+                return `
+                    <div class="p-3.5 rounded-xl bg-white border border-amber-300 space-y-1">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span class="font-black text-emerald-900">Câu ${item.id}: Đáp án đúng là “${ansDisplay}”</span>
+                            <button type="button" onclick="speakText('${item.fullEn.replace(/'/g, "\\'")}')"
+                                class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer">
+                                🔊 Nghe câu hoàn chỉnh
+                            </button>
+                        </div>
+                        <p class="font-bold text-gray-900">“${item.fullEn}”</p>
+                        <p class="text-emerald-800 italic">🇻🇳 ${item.vi}</p>
+                        <p class="text-gray-700 pt-1 border-t border-amber-100">${item.explanation}</p>
+                    </div>
+                `;
+            }).join('');
+
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function checkEx1() { gradeFillExercise('ex1', ex1Data, 2, 'Bài 1'); }
+        function resetEx1() {
+            playSound('click');
+            scores[2] = 0;
+            updateHeader();
+            document.getElementById('ex1-explanation-panel').classList.add('hidden');
+            renderFillExercise('ex1', ex1Data);
+        }
+
+        function renderEx2WordChips() {
+            const box = document.getElementById('ex2-word-chips');
+            box.innerHTML = ex2BoxInfo.map(w => `
+                <button type="button" onclick="showEx2WordInfo('${w.word}', '${w.meaning}', '${w.ving}')"
+                    class="bg-white hover:bg-emerald-50 border-2 border-emerald-400 rounded-xl py-1.5 px-3 font-extrabold text-emerald-950 flex items-center justify-between shadow-sm cursor-pointer">
+                    <span>${w.word}</span>
+                    <span>🔊</span>
+                </button>
+            `).join('');
+        }
+
+        function showEx2WordInfo(word, meaning, ving) {
+            playSound('click');
+            speakText(word);
+            document.getElementById('ex2-word-meaning').innerHTML =
+                `<b>${word}</b> (${meaning}) ➔ dạng V-ing: <b class="text-emerald-700">${ving}</b>`;
+        }
+
+        function checkEx2() { gradeFillExercise('ex2', ex2Data, 3, 'Bài 2'); }
+        function resetEx2() {
+            playSound('click');
+            scores[3] = 0;
+            updateHeader();
+            document.getElementById('ex2-explanation-panel').classList.add('hidden');
+            renderFillExercise('ex2', ex2Data);
+        }
+
+        function checkEx3() { gradeFillExercise('ex3', ex3Data, 4, 'Bài 3'); }
+        function resetEx3() {
+            playSound('click');
+            scores[4] = 0;
+            updateHeader();
+            document.getElementById('ex3-explanation-panel').classList.add('hidden');
+            renderFillExercise('ex3', ex3Data);
+        }
+
+        /* ==================== BÀI 4: 5 ĐIỀU ƯỚC CỦA JENNY (KÉO THẢ & TỰ GÕ) ==================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initEx4Data() {
+            ex4BankList = shuffleArray(ex4Data);
+            ex4Placements = {};
+            ex4SelectedWishId = null;
+            ex4DragChecked = false;
+            ex4TypeChecked = false;
+        }
+
+        function setEx4Mode(mode) {
+            playSound('click');
+            ex4Mode = mode;
+
+            const dragBtn = document.getElementById('ex4-mode-drag-btn');
+            const typeBtn = document.getElementById('ex4-mode-type-btn');
+            const dragArea = document.getElementById('ex4-drag-area');
+            const typeArea = document.getElementById('ex4-type-area');
+
+            if (mode === 'drag') {
+                dragBtn.className = "py-1.5 px-2.5 rounded-lg font-extrabold bg-emerald-700 text-white shadow cursor-pointer";
+                typeBtn.className = "py-1.5 px-2.5 rounded-lg font-extrabold bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer";
+                dragArea.classList.remove('hidden');
+                typeArea.classList.add('hidden');
+                renderEx4Drag();
+            } else {
+                typeBtn.className = "py-1.5 px-2.5 rounded-lg font-extrabold bg-emerald-700 text-white shadow cursor-pointer";
+                dragBtn.className = "py-1.5 px-2.5 rounded-lg font-extrabold bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer";
+                typeArea.classList.remove('hidden');
+                dragArea.classList.add('hidden');
+                renderEx4Type();
+            }
+        }
+
+        function renderEx4Drag() {
+            const bank = document.getElementById('ex4-wish-bank');
+            bank.innerHTML = '';
+
+            const usedWishIds = new Set(Object.values(ex4Placements));
+            let remaining = 0;
+
+            ex4BankList.forEach(item => {
+                if (usedWishIds.has(item.id)) return;
+                remaining++;
+
+                const isSelected = ex4SelectedWishId === item.id;
+                const chip = document.createElement('div');
+                chip.draggable = !ex4DragChecked;
+                chip.className = isSelected
+                    ? "drag-chip p-3 rounded-xl border-2 border-amber-500 bg-amber-200 ring-2 ring-amber-400 font-bold text-emerald-950 flex items-center justify-between gap-2 shadow-sm"
+                    : "drag-chip p-3 rounded-xl border-2 border-emerald-400 bg-white hover:bg-emerald-50 font-bold text-gray-900 flex items-center justify-between gap-2 shadow-sm";
+
+                chip.ondragstart = (e) => {
+                    if (ex4DragChecked) return;
+                    chip.classList.add('dragging');
+                    ex4SelectedWishId = item.id;
+                    e.dataTransfer.setData('text/plain', String(item.id));
+                };
+                chip.ondragend = () => chip.classList.remove('dragging');
+
+                chip.onclick = () => {
+                    playSound('click');
+                    speakText(item.canonical);
+                    if (ex4DragChecked) return;
+                    ex4SelectedWishId = (ex4SelectedWishId === item.id) ? null : item.id;
+                    document.getElementById('ex4-drag-hint').innerHTML = ex4SelectedWishId
+                        ? `🎯 Đang chọn câu điều ước — Hãy kéo hoặc chạm vào ô số 1–5 tương ứng bên dưới!`
+                        : `💡 Kéo thả hoặc bấm chọn câu điều ước rồi chạm vào vị trí 1–5 tương ứng với ý trong bài`;
+                    renderEx4Drag();
+                };
+
+                chip.innerHTML = `
+                    <span>${item.canonical}</span>
+                    <button type="button" onclick="event.stopPropagation(); speakText('${item.canonical.replace(/'/g, "\\'")}')"
+                        class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer shrink-0">
+                        🔊
+                    </button>
+                `;
+                bank.appendChild(chip);
+            });
+
+            if (remaining === 0) {
+                bank.innerHTML = `<div class="text-center text-emerald-800 font-bold py-1.5">✅ Đã ghép đủ cả 5 điều ước của Jenny! Bấm nút "Chấm Điểm & Giải Thích Chi Tiết" bên dưới.</div>`;
+            }
+
+            const slotsContainer = document.getElementById('ex4-drop-slots');
+            slotsContainer.innerHTML = '';
+
+            ex4Data.forEach(slot => {
+                const placedWishId = ex4Placements[slot.id];
+                const placedObj = ex4Data.find(w => w.id === placedWishId);
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl border-2 border-emerald-200 p-3.5 shadow-sm space-y-2";
+
+                let zoneClass = "drop-zone w-full";
+                let zoneText = placedObj ? placedObj.canonical : "Kéo thả hoặc bấm để đặt câu điều ước của Jenny vào đây...";
+
+                if (ex4DragChecked) {
+                    if (placedWishId === slot.id) {
+                        zoneClass += " correct";
+                        zoneText = `✓ ${placedObj.canonical}`;
+                    } else {
+                        zoneClass += " incorrect";
+                        zoneText = `✗ ${placedObj ? placedObj.canonical : 'Chưa điền'} ➔ Đáp án: ${slot.canonical}`;
+                    }
+                } else if (ex4SelectedWishId !== null) {
+                    zoneClass += " ready-target";
+                }
+
+                const zone = document.createElement('div');
+                zone.className = zoneClass;
+                zone.innerHTML = `<span>${zoneText}</span>`;
+
+                zone.ondragover = (e) => {
+                    e.preventDefault();
+                    if (!ex4DragChecked) zone.classList.add('drag-over');
+                };
+                zone.ondragleave = () => zone.classList.remove('drag-over');
+                zone.ondrop = (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (ex4DragChecked) return;
+                    const idStr = e.dataTransfer.getData('text/plain');
+                    const wishId = idStr ? Number(idStr) : ex4SelectedWishId;
+                    if (!wishId) return;
+                    placeEx4Wish(slot.id, wishId);
+                };
+
+                zone.onclick = () => {
+                    if (ex4DragChecked) {
+                        speakText(slot.canonical);
+                        return;
+                    }
+                    playSound('click');
+                    if (ex4SelectedWishId !== null) {
+                        placeEx4Wish(slot.id, ex4SelectedWishId);
+                    } else if (placedWishId) {
+                        delete ex4Placements[slot.id];
+                        renderEx4Drag();
+                    } else {
+                        document.getElementById('ex4-drag-hint').innerHTML =
+                            `⚠️ Hãy kéo 1 câu điều ước từ khung trên hoặc bấm chọn câu trước rồi chạm vào ô số ${slot.id}!`;
+                    }
+                };
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-emerald-900">
+                        <span class="font-black">Điều ước ${slot.id} — Chi tiết trong bài: <span class="font-semibold text-gray-800">${slot.clueEn}</span></span>
+                        <span class="text-emerald-700 italic">(${slot.clueVi})</span>
+                    </div>
+                `;
+                card.appendChild(zone);
+                slotsContainer.appendChild(card);
+            });
+        }
+
+        function placeEx4Wish(slotId, wishId) {
+            Object.keys(ex4Placements).forEach(k => {
+                if (ex4Placements[k] === wishId) delete ex4Placements[k];
+            });
+            ex4Placements[slotId] = wishId;
+            ex4SelectedWishId = null;
+            playSound('click');
+            const wObj = ex4Data.find(w => w.id === wishId);
+            if (wObj) speakText(wObj.canonical);
+            document.getElementById('ex4-drag-hint').innerHTML = `💡 Kéo thả hoặc bấm chọn câu điều ước rồi chạm vào vị trí 1–5 tương ứng với ý trong bài`;
+            renderEx4Drag();
+        }
+
+        function renderEx4Type() {
+            const container = document.getElementById('ex4-type-area');
+            container.innerHTML = '';
+
+            ex4Data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl border-2 border-emerald-200 p-4 shadow-sm space-y-2";
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-black text-emerald-900">Điều ước ${item.id}: <span class="font-semibold text-gray-800">${item.clueEn}</span></span>
+                        <button type="button" onclick="toggleHint('ex4-type-hint-${item.id}')"
+                            class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-3 py-0.5 rounded-lg font-bold cursor-pointer">
+                            💡 Gợi ý cấu trúc
+                        </button>
+                    </div>
+                    <p class="text-emerald-700 italic">🇻🇳 ${item.clueVi}</p>
+                    <input type="text" id="ex4-type-in-${item.id}" placeholder="Viết câu bắt đầu bằng: Jenny wishes (that)..."
+                        class="grammar-input w-full" autocomplete="off">
+                    <div id="ex4-type-hint-${item.id}" class="hidden bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200">
+                        💡 <b>Mẫu câu tham khảo:</b> ${item.canonical}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkEx4() {
+            let correctCount = 0;
+
+            if (ex4Mode === 'drag') {
+                const count = Object.keys(ex4Placements).length;
+                if (count < 5 && !ex4DragChecked) {
+                    playSound('incorrect');
+                    document.getElementById('ex4-drag-hint').innerHTML =
+                        `⚠️ Bạn mới ghép ${count}/5 điều ước. Hãy ghép đủ cả 5 câu trước khi chấm điểm nhé!`;
+                    return;
+                }
+                ex4DragChecked = true;
+                ex4SelectedWishId = null;
+
+                ex4Data.forEach(slot => {
+                    if (ex4Placements[slot.id] === slot.id) correctCount++;
+                });
+                renderEx4Drag();
+            } else {
+                ex4TypeChecked = true;
+                ex4Data.forEach(item => {
+                    const inp = document.getElementById(`ex4-type-in-${item.id}`);
+                    const userNorm = normalizeAnswer(inp.value);
+                    const isMatch = item.alternatives.some(alt => normalizeAnswer(alt) === userNorm);
+
+                    inp.classList.remove('correct', 'incorrect');
+                    inp.classList.add(isMatch ? 'correct' : 'incorrect');
+
+                    if (isMatch) {
+                        correctCount++;
+                    } else {
+                        inp.value = `${inp.value.trim() || 'trống'} ➔ ${item.canonical}`;
+                    }
+                });
+            }
+
+            scores[5] = correctCount * 10;
+            updateHeader();
+
+            const panel = document.getElementById('ex4-explanation-panel');
+            const banner = document.getElementById('ex4-result-banner');
+            const list = document.getElementById('ex4-explanations-list');
+            panel.classList.remove('hidden');
+
+            if (correctCount === 5) {
+                playSound('correct');
+                triggerVictory();
+                banner.className = "font-black text-center p-3 rounded-xl bg-emerald-100 text-emerald-800 border-2 border-emerald-500";
+                banner.innerText = `🎉 Tuyệt vời! Bạn hoàn thành chính xác cả 5 / 5 điều ước của Jenny (+${scores[5]} điểm)!`;
+            } else {
+                playSound('incorrect');
+                banner.className = "font-black text-center p-3 rounded-xl bg-amber-100 text-amber-900 border-2 border-amber-500";
+                banner.innerText = `📊 Kết quả Bài 4: Đúng ${correctCount} / 5 điều ước (+${scores[5]} điểm). Xem đáp án mẫu & phân tích bên dưới!`;
+            }
+
+            list.innerHTML = ex4Data.map(item => `
+                <div class="p-3.5 rounded-xl bg-white border border-amber-300 space-y-1">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="font-black text-emerald-900">Điều ước ${item.id}:</span>
+                        <button type="button" onclick="speakText('${item.canonical.replace(/'/g, "\\'")}')"
+                            class="bg-amber-300 hover:bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-lg font-bold cursor-pointer">
+                            🔊 Nghe câu điều ước
+                        </button>
+                    </div>
+                    <p class="font-bold text-gray-900">“${item.canonical}”</p>
+                    <p class="text-emerald-800 italic">🇻🇳 ${item.vi}</p>
+                    <p class="text-gray-700 pt-1 border-t border-amber-100">${item.explanation}</p>
+                </div>
+            `).join('');
+
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetEx4() {
+            playSound('click');
+            scores[5] = 0;
+            updateHeader();
+            initEx4Data();
+            document.getElementById('ex4-explanation-panel').classList.add('hidden');
+            document.getElementById('ex4-drag-hint').innerHTML = `💡 Kéo thả hoặc bấm chọn câu điều ước rồi chạm vào vị trí 1–5 tương ứng với ý trong bài`;
+            renderEx4Drag();
+            renderEx4Type();
+        }
+
+        window.onload = function() {
+            initSnow();
+            renderFillExercise('ex1', ex1Data);
+            renderEx2WordChips();
+            renderFillExercise('ex2', ex2Data);
+            renderFillExercise('ex3', ex3Data);
+
+            initEx4Data();
+            renderEx4Drag();
+            renderEx4Type();
+            updateHeader();
+        };
+    </script>
+</body>
+</html>
